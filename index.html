@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souq Artisan | سوق الحرفيين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #006747; /* Saudi Green */
+            --secondary-color: #C19A6B; /* Desert Sand/Gold */
+            --text-dark: #2D2D2D;
+            --text-light: #F9F9F9;
+            --bg-light: #FFFFFF;
+            --bg-soft: #F4F1EA;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Language Support --- */
+        [lang="en"] {
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .lang-toggle {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1513519245088-0e12902e35ca?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+
+        .search-container {
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .search-container input {
+            flex: 1;
+            border: none;
+            padding: 15px 25px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-container button {
+            background: var(--secondary-color);
+            border: none;
+            padding: 0 30px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- Categories --- */
+        .section-padding { padding: 4rem 5%; }
+        .section-title { text-align: center; margin-bottom: 3rem; }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: var(--bg-soft);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 12px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .category-card:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .category-card h3 { color: var(--primary-color); }
+
+        /* --- Product Grid --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            background: #eee;
+            object-fit: cover;
+        }
+
+        .product-info { padding: 1.5rem; }
+        .product-price { color: var(--primary-color); font-weight: bold; font-size: 1.2rem; }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            nav { padding: 1rem 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">SOUQ ARTISAN</a>
+        <ul class="nav-links">
+            <li><a href="#" data-key="home">الرئيسية</a></li>
+            <li><a href="#" data-key="categories">التصنيفات</a></li>
+            <li><a href="#" data-key="sell">ابدأ البيع</a></li>
+            <li><a href="#" data-key="about">عن المنصة</a></li>
+            <li><a href="#" data-key="contact">تواصل معنا</a></li>
+        </ul>
+        <button class="lang-toggle" onclick="toggleLanguage()">English</button>
+    </nav>
+
+    <header class="hero">
+        <h1 data-key="hero-title">اكتشف الإبداع السعودي الأصيل</h1>
+        <p data-key="hero-sub">منتجات مصنوعة يدوياً بكل حب من قلب المملكة</p>
+        <div class="search-container">
+            <input type="text" data-placeholder="search-placeholder" placeholder="ابحث عن منتجات فريدة...">
+            <button data-key="search-btn">بحث</button>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <h2 class="section-title" data-key="cat-title">تسوق حسب التصنيف</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <h3 data-key="cat-1">الحرف اليدوية</h3>
+            </div>
+            <div class="category-card">
+                <h3 data-key="cat-2">المجوهرات</h3>
+            </div>
+            <div class="category-card">
+                <h3 data-key="cat-3">المنسوجات</h3>
+            </div>
+            <div class="category-card">
+                <h3 data-key="cat-4">ديكور المنزل</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background-color: var(--bg-soft);">
+        <h2 class="section-title" data-key="prod-title">منتجات مختارة</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=500&q=80" alt="Product" class="product-img">
+                <div class="product-info">
+                    <h4 data-key="p1-name">فخار الأحساء التقليدي</h4>
+                    <p class="product-price">150 SAR</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1582142306909-195724d33ffc?auto=format&fit=crop&w=500&q=80" alt="Product" class="product-img">
+                <div class="product-info">
+                    <h4 data-key="p2-name">بخور عود ملكي</h4>
+                    <p class="product-price">280 SAR</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=500&q=80" alt="Product" class="product-img">
+                <div class="product-info">
+                    <h4 data-key="p3-name">سدو حايل منسوج</h4>
+                    <p class="product-price">450 SAR</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const translations = {
+            ar: {
+                home: "الرئيسية",
+                categories: "التصنيفات",
+                sell: "ابدأ البيع",
+                about: "عن المنصة",
+                contact: "تواصل معنا",
+                "hero-title": "اكتشف الإبداع السعودي الأصيل",
+                "hero-sub": "منتجات مصنوعة يدوياً بكل حب من قلب المملكة",
+                "search-placeholder": "ابحث عن منتجات فريدة...",
+                "search-btn": "بحث",
+                "cat-title": "تسوق حسب التصنيف",
+                "cat-1": "الحرف اليدوية",
+                "cat-2": "المجوهرات",
+                "cat-3": "المنسوجات",
+                "cat-4": "ديكور المنزل",
+                "prod-title": "منتجات مختارة",
+                "p1-name": "فخار الأحساء التقليدي",
+                "p2-name": "بخور عود ملكي",
+                "p3-name": "سدو حايل منسوج",
+                btn: "English"
+            },
+            en: {
+                home: "Home",
+                categories: "Categories",
+                sell: "Sell",
+                about: "About",
+                contact: "Contact",
+                "hero-title": "Discover Authentic Saudi Artistry",
+                "hero-sub": "Handmade products with love from the heart of the Kingdom",
+                "search-placeholder": "Search for unique products...",
+                "search-btn": "Search",
+                "cat-title": "Shop by Category",
+                "cat-1": "Handcrafts",
+                "cat-2": "Jewelry",
+                "cat-3": "Textiles",
+                "cat-4": "Home Decor",
+                "prod-title": "Featured Products",
+                "p1-name": "Al-Ahsa Traditional Pottery",
+                "p2-name": "Royal Oud Incense",
+                "p3-name": "Woven Hail Sadu",
+                btn: "العربية"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update Text
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                el.textContent = translations[currentLang][key];
+            });
+
+            // Update Placeholder
+            const searchInput = document.querySelector('[data-placeholder]');
+            searchInput.placeholder = translations[currentLang][searchInput.getAttribute('data-placeholder')];
+
+            // Update Button
+            document.querySelector('.lang-toggle').textContent = translations[currentLang].btn;
+        }
+    </script>
+</body>
+</html>
